@@ -93,9 +93,11 @@ const LaptopMockup = ({ src, alt, style }) => (
   </motion.div>
 );
 
-const CardBody = ({ p, i, total, imgStyle }) => (
-  <>
-    <div className="pcard__media">
+const CardBody = ({ p, i, total, imgStyle }) => {
+  const hasCaseStudy = Boolean(p.slug && p.caseStudy);
+  const screenCount = p.caseStudy?.gallery?.length || 0;
+  const mediaInner = (
+    <>
       <span className="pcard__idx" aria-hidden="true">{pad(i + 1)}</span>
       {p.screenshot ? (
         <LaptopMockup src={p.screenshot} alt={`${p.title} preview`} style={imgStyle} />
@@ -108,36 +110,70 @@ const CardBody = ({ p, i, total, imgStyle }) => (
           style={{ scale: 1.14, ...imgStyle }}
         />
       )}
-    </div>
-    <div className="pcard__body">
-      <div className="pcard__top">
-        <span>{pad(i + 1)} / {pad(total)}</span>
-        <span>{[p.category, p.year].filter(Boolean).join("  ·  ")}</span>
+      {hasCaseStudy && screenCount > 0 && (
+        <span className="pcard__pill">
+          Case Study · {screenCount} Screens
+        </span>
+      )}
+    </>
+  );
+
+  return (
+    <>
+      {hasCaseStudy ? (
+        <Link
+          to={`/projects/${p.slug}`}
+          className="pcard__media pcard__media--link"
+          aria-label={`Open ${p.title} case study`}
+        >
+          {mediaInner}
+        </Link>
+      ) : (
+        <div className="pcard__media">{mediaInner}</div>
+      )}
+      <div className="pcard__body">
+        <div className="pcard__top">
+          <span>{pad(i + 1)} / {pad(total)}</span>
+          <span>{[p.category, p.year].filter(Boolean).join("  ·  ")}</span>
+        </div>
+        <div>
+          <h3 className="pcard__title">
+            {hasCaseStudy ? (
+              <Link to={`/projects/${p.slug}`} className="pcard__title-link">
+                {p.title}
+              </Link>
+            ) : (
+              p.title
+            )}
+          </h3>
+          <p className="pcard__desc">{p.description}</p>
+          <ul className="pcard__tags">
+            {p.tech.slice(0, 6).map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <div className="pcard__links">
+          {hasCaseStudy && (
+            <Link to={`/projects/${p.slug}`} className="pcard__link--primary">
+              View Case Study <ArrowUpRight aria-hidden="true" />
+            </Link>
+          )}
+          {p.live && (
+            <a href={p.live} target="_blank" rel="noreferrer">
+              Live site <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
+          {p.github && (
+            <a href={p.github} target="_blank" rel="noreferrer">
+              Source <ArrowUpRight aria-hidden="true" />
+            </a>
+          )}
+        </div>
       </div>
-      <div>
-        <h3 className="pcard__title">{p.title}</h3>
-        <p className="pcard__desc">{p.description}</p>
-        <ul className="pcard__tags">
-          {p.tech.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-      </div>
-      <div className="pcard__links">
-        {p.live && (
-          <a href={p.live} target="_blank" rel="noreferrer">
-            Live site <ArrowUpRight aria-hidden="true" />
-          </a>
-        )}
-        {p.github && (
-          <a href={p.github} target="_blank" rel="noreferrer">
-            Source <ArrowUpRight aria-hidden="true" />
-          </a>
-        )}
-      </div>
-    </div>
-  </>
-);
+    </>
+  );
+};
 
 /* card on the pinned track: image drifts inside its frame, far cards recede */
 const PinnedCard = ({ p, i, total, trackX }) => {

@@ -115,6 +115,42 @@
   place-items: center;
   overflow: hidden;
   background: var(--media);
+  text-decoration: none;
+  color: inherit;
+}
+.pcard__media--link .laptop {
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.pcard__media--link:hover .laptop {
+  transform: translateY(-4px) scale(1.015);
+}
+.pcard__pill {
+  position: absolute;
+  right: 1.2rem;
+  bottom: 1rem;
+  z-index: 4;
+  padding: 0.34rem 0.72rem;
+  background: rgba(18, 18, 18, 0.84);
+  color: #ece6da;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+}
+.dark .pcard__pill {
+  background: rgba(236, 230, 218, 0.92);
+  color: #121212;
+}
+.pcard__title-link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s;
+}
+.pcard__title-link:hover {
+  color: var(--accent);
+}
+.pcard__link--primary {
+  color: var(--accent) !important;
 }
 .pcard__media img {
   width: 100%;
