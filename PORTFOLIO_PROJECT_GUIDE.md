@@ -20,7 +20,7 @@ The portfolio separates projects into two tiers inside `src/components/pages/pro
 
 ### Big 4 Roadmap
 - [x] **Urban Guruji ERP** (`urban-guruji-erp`) — Completed (5 WebP screenshots + Bhopal institute profile)
-- [ ] **Bajaj Classes ERP** (`bajaj-classes-erp`) — Pending
+- [x] **Bajaj Classes ERP** (`bajaj-classes-erp`) — Completed (5 WebP screenshots + Bhopal institute profile)
 - [x] **TRP Project** (`trp-institute-erp`) — Completed (5 WebP screenshots + Balaghat institute profile)
 - [ ] **CoachDecks** (`coachdecks`) — Pending
 

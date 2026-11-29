@@ -150,6 +150,123 @@ export const projects = [
     },
   },
   {
+    slug: "bajaj-classes-erp",
+    featured: true,
+    title: "Bajaj Classes ERP",
+    category: "Desktop · Full Stack ERP",
+    year: "2026",
+    screenshot: shot("bajaj-classes/01-dashboard.webp"),
+    description:
+      "Multi-session desktop & LAN institute ERP built for Bajaj Classes (Bhopal) — managing courses, batch capacity & toppers, GST/non-GST installment receipts, faculty payroll, offline-cached attendance, and admissions CRM.",
+    tech: [
+      "Electron",
+      "React 19",
+      "Node.js",
+      "Express",
+      "MySQL",
+      "IndexedDB",
+      "Tailwind CSS",
+      "Recharts",
+      "PDFKit",
+    ],
+    caseStudy: {
+      tagline:
+        "A multi-session Windows desktop and LAN coaching ERP engineered for Madhav Bajaj Classes Pvt. Ltd. — unifying academic session isolation, dual GST/standard PDF billing, faculty payroll, and admissions follow-ups.",
+      role: "Solo Full-Stack & Desktop Engineer",
+      platform: "Windows Desktop (Electron) · Local LAN & Mobile APK",
+      version: "v1.0.0 · March 2026",
+      status: "Production · Client Deployed",
+      client: {
+        name: "Bajaj Classes (Madhav Bajaj Classes Pvt. Ltd.)",
+        location: "126, Doorsanchar Colony, near Savoy Complex, Gulmohar Colony, Bhopal, Madhya Pradesh – 462039",
+        domain: "Mathematics & Science Coaching (Classes 9th–12th, IIT-JEE Mains & Advanced, NTSE & Olympiads)",
+        summary:
+          "Established in 2009 by Mr. Madhav Bajaj in Bhopal's Gulmohar Colony, Bajaj Classes is a premier coaching institute offering structured multi-year programs — Neev (Class 9th), Nirmaan (Class 10th), Dhyey (Class 11th), and Gantavya (Class 12th) — focused on small batch mentoring, board excellence, and IIT-JEE preparation.",
+      },
+      metrics: [
+        { value: "10+", label: "Core ERP Modules" },
+        { value: "Multi-Session", label: "Academic Year Isolation" },
+        { value: "GST & Std", label: "Dual PDF Invoicing" },
+        { value: "LAN + APK", label: "Desktop & Mobile Ready" },
+      ],
+      gallery: [
+        {
+          src: shot("bajaj-classes/01-dashboard.webp"),
+          title: "Executive Analytics Dashboard",
+          module: "01 · Overview & Toppers",
+          caption:
+            "Session-scoped command center featuring live student, batch, course, subject, and faculty KPIs, a Recharts batch capacity utilization chart, automated batch topper cards, attendance overview, built-in calculator, and Admin/Staff mode toggle.",
+        },
+        {
+          src: shot("bajaj-classes/02-students-directory.webp"),
+          title: "Multi-Batch Students Directory",
+          module: "02 · Student Records",
+          caption:
+            "Searchable student roster linking admissions to multi-year programs (Neev, Nirmaan, Dhyey, Gantavya), batch filters, phone lookup, course promotion workflows, PDF student profiles, and one-click Excel (.xlsx) exports.",
+        },
+        {
+          src: shot("bajaj-classes/03-student-fees-profile.webp"),
+          title: "Student Fees, Installments & GST Receipts",
+          module: "03 · Billing & Invoicing",
+          caption:
+            "Per-student fee ledger showing total, paid, and remaining balances, customizable installment plans, payment history with receipt tracking, and instant PDFKit generation for both standard (Bajaj Classes) and GST (Madhav Bajaj Classes Pvt. Ltd.) invoices.",
+        },
+        {
+          src: shot("bajaj-classes/04-faculty-payroll.webp"),
+          title: "Faculty Management & Salary Payroll",
+          module: "04 · Faculty & Payroll",
+          caption:
+            "Dedicated educator workspace tracking employee IDs, assigned subjects and batches, monthly faculty attendance, direct salary disbursement, and downloadable PDF payment slips protected behind Admin PIN mode.",
+        },
+        {
+          src: shot("bajaj-classes/05-leads-crm.webp"),
+          title: "Admissions Enquiries & Follow-Up CRM",
+          module: "05 · Leads & Follow-Ups",
+          caption:
+            "Centralized enquiry pipeline tracking walk-in, referral, WhatsApp, call, and website leads across New, Contacted, Follow-up, Interested, and Converted stages with highlighted due follow-ups, call notes, and Excel export.",
+        },
+      ],
+      challenge:
+        "Running multi-year IIT-JEE and board foundation batches across academic sessions creates heavy administrative overhead — promoting students between sessions, separating taxable GST receipts from standard fee vouchers, tracking faculty batch allocations and salaries, and preventing attendance disruption whenever local Wi-Fi drops.",
+      solution:
+        "I engineered a server/client Electron desktop ERP powered by a bundled Node.js/Express + MySQL backend with automatic academic-session middleware. Staff switch between sessions like 2026–2027 and 2027–2028 seamlessly, reception counters access the system over LAN with HMAC cookie auth while a dedicated port serves the companion mobile attendance APK, and IndexedDB caches batches and students for resilient attendance entry.",
+      features: [
+        {
+          title: "Multi-Session Architecture & Course Promotion",
+          detail:
+            "Isolates batches, enrollments, fees, attendance, and test results per academic session via Express session middleware, with a built-in course promotion workflow to transition students cleanly into the next academic year.",
+        },
+        {
+          title: "Dual GST & Standard PDF Fee Invoicing",
+          detail:
+            "Configurable GST rate settings let reception generate either standard Bajaj Classes receipts or itemized GST invoices under Madhav Bajaj Classes Pvt. Ltd. via PDFKit, alongside total-fees and remaining-dues reports.",
+        },
+        {
+          title: "Faculty Attendance, Batch Mapping & Salary Slips",
+          detail:
+            "Maps senior educators to subjects and active batches, records batch-wise faculty attendance, logs salary payouts, and prints formatted PDF salary slips — all gated behind an Electron-Store 4-digit Admin PIN.",
+        },
+        {
+          title: "Offline-Cached Attendance & Companion APK Port",
+          detail:
+            "Caches batches and student rosters locally in IndexedDB (idb) so daily attendance and lecture topics stay responsive even during server hiccups, while exposing a dedicated HTTP port (5001) for the institute's Android attendance APK.",
+        },
+        {
+          title: "Test Analytics, Toppers & Enquiries CRM",
+          detail:
+            "Tracks batch-wise tests, ranks batch toppers on the dashboard, generates individual performance reports and marksheets, and manages admissions leads with follow-up timelines and Excel (.xlsx) exports.",
+        },
+      ],
+      architecture: [
+        { layer: "Desktop Shell", stack: "Electron.js, Context-Isolated IPC Bridge, Electron-Store (Admin PIN), NSIS Installer" },
+        { layer: "Frontend UI", stack: "React 19, Vite, Tailwind CSS v4, React Router (HashRouter), Recharts, Heroicons, XLSX" },
+        { layer: "Offline Resilience", stack: "IndexedDB (idb) Client Cache for Batches & Attendance + Live Server Health Ping" },
+        { layer: "Backend API", stack: "Node.js, Express, Session Middleware, Dual LAN (5000) & Mobile APK (5001) Ports, PDFKit" },
+        { layer: "Database & Auth", stack: "MySQL 8 (24-Table Multi-Session Relational Schema) + HMAC-SHA256 LAN Browser Auth" },
+      ],
+    },
+  },
+  {
     slug: "trp-institute-erp",
     featured: true,
     title: "T.R.P. Institute ERP",
