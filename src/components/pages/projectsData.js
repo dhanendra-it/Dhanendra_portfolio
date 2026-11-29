@@ -150,6 +150,122 @@ export const projects = [
     },
   },
   {
+    slug: "trp-institute-erp",
+    featured: true,
+    title: "T.R.P. Institute ERP",
+    category: "Desktop · Full Stack ERP",
+    year: "2026",
+    screenshot: shot("trp-institute/01-dashboard.webp"),
+    description:
+      "Offline-first Windows desktop ERP built for T.R.P. Institute of Education (Balaghat) — managing multi-batch students, installment billing, printable receipts & marksheets, attendance, faculty payroll, and hardware-locked licensing.",
+    tech: [
+      "Electron",
+      "React 19",
+      "Node.js",
+      "Express",
+      "SQLite",
+      "Tailwind CSS",
+      "Recharts",
+      "PDFKit",
+    ],
+    caseStudy: {
+      tagline:
+        "A self-contained Windows desktop ERP engineered for offline coaching institute operations — unifying multi-batch admissions, fee receipts, exam analytics, faculty payroll, and SHA-256 machine-ID licensing.",
+      role: "Solo Full-Stack & Desktop Engineer",
+      platform: "Windows Desktop (Electron NSIS Installer)",
+      version: "v1.0.0 · 2026",
+      status: "Production · Client Deployed",
+      client: {
+        name: "T.R.P. Institute of Education",
+        location: "Saraswati Nagar / Chitragupt Nagar, Balaghat, Madhya Pradesh – 481001",
+        domain: "Academic Coaching & Board Exam Preparation (Classes 10th–12th, Physics, Chemistry & Mathematics)",
+        summary:
+          "T.R.P. Institute of Education is a Balaghat-based coaching institute providing structured classroom coaching for Classes 10th to 12th across Physics, Chemistry, Mathematics, and Science, supported by regular unit tests, doubt-clearing sessions, and board exam preparation.",
+      },
+      metrics: [
+        { value: "8+", label: "Core ERP Modules" },
+        { value: "100% Offline", label: "Embedded SQLite (WAL)" },
+        { value: "SHA-256 Lock", label: "Machine-ID Licensing" },
+        { value: "Auto-Backup", label: "Daily 2:00 AM Snapshots" },
+      ],
+      gallery: [
+        {
+          src: shot("trp-institute/01-dashboard.webp"),
+          title: "Institute Analytics Dashboard",
+          module: "01 · Overview & KPIs",
+          caption:
+            "Executive overview displaying active student count, batch totals, cumulative fee collection, daily attendance headcount, Recharts monthly revenue bars, enrollment growth curve, and recent admissions.",
+        },
+        {
+          src: shot("trp-institute/02-students-directory.webp"),
+          title: "Multi-Batch Students Directory",
+          module: "02 · Student Records",
+          caption:
+            "Searchable student directory supporting multi-batch enrollment pills, live filtering by name, mobile number, or batch, active/inactive status management, and detailed student profiles.",
+        },
+        {
+          src: shot("trp-institute/03-fees-billing.webp"),
+          title: "Fee Installments & Receipt Billing",
+          module: "03 · Billing & Receipts",
+          caption:
+            "Per-student billing workspace tracking total, paid, and remaining balances with installment scheduling, payment history logs, batch-wise remaining dues reports, and printable institute fee receipts.",
+        },
+        {
+          src: shot("trp-institute/04-marks-performance.webp"),
+          title: "Exam Marks & Performance Report",
+          module: "04 · Academics & Tests",
+          caption:
+            "Batch-wise test entry and performance leaderboard displaying subject scores, test names, obtained vs. maximum marks, and automatically calculated percentages with batch and test filters.",
+        },
+        {
+          src: shot("trp-institute/05-student-reports.webp"),
+          title: "Student Progress & Printable Marksheet",
+          module: "05 · Analytics & Marksheets",
+          caption:
+            "Individual academic report card visualizing test-over-test marks growth via Recharts, monthly score breakdowns, fee history, and one-click printable T.R.P. Institute student marksheets.",
+        },
+      ],
+      challenge:
+        "Regional coaching institutes often rely on handwritten attendance registers, carbon-copy receipt books, and scattered Excel sheets for test scores and teacher salaries. Without reliable high-speed internet or dedicated IT staff, cloud SaaS tools create friction, while distributing unguarded desktop builds risks unauthorized copying across machines.",
+      solution:
+        "I built a single-installer Electron desktop application running a bundled Express REST API over an embedded Better-SQLite3 (WAL mode) database stored in the local user-data directory. It operates completely offline with zero server setup, enforces SHA-256 machine-ID license activation before unlocking the workspace, and schedules automated 2:00 AM database backups via Node-Cron.",
+      features: [
+        {
+          title: "Multi-Batch Student & Batch Management",
+          detail:
+            "Normalized student-batch junction architecture allowing students to enroll in multiple subject batches simultaneously, with printable batch student rosters and quick batch-level filtering.",
+        },
+        {
+          title: "Installment Fee Ledger & Printable Receipts",
+          detail:
+            "Tracks total, paid, and remaining fees per student alongside next installment amounts and due dates, generates numbered receipts with amount-in-words formatting, and compiles printable batch-wise remaining fee sheets.",
+        },
+        {
+          title: "Exam Marks, Growth Charts & Marksheets",
+          detail:
+            "Records batch-wide unit tests, mid-terms, and pre-board mocks, computes student percentages and averages, renders Recharts score progression curves, and prints branded student marksheets.",
+        },
+        {
+          title: "Student & Faculty Attendance + Payroll",
+          detail:
+            "Fast one-tap daily attendance marking with absent-student printouts and PDFKit attendance calendars, paired with a dedicated teacher module covering faculty profiles, monthly attendance summaries, and salary payout tracking.",
+        },
+        {
+          title: "Hardware-Locked Licensing & Daily Backups",
+          detail:
+            "Binds each desktop installation to the host computer's machine ID via SHA-256 key verification stored in Electron Store, while an automated Node-Cron job creates daily 2:00 AM SQLite backup snapshots.",
+        },
+      ],
+      architecture: [
+        { layer: "Desktop Shell", stack: "Electron.js, Context-Isolated IPC Bridge, Electron-Builder (NSIS Installer)" },
+        { layer: "Frontend UI", stack: "React 19, Vite, Tailwind CSS v4, React Router (HashRouter), Recharts, Lucide Icons" },
+        { layer: "Backend API", stack: "Embedded Node.js, Express 5, Modular REST Controllers, PDFKit, Node-Cron" },
+        { layer: "Database", stack: "Better-SQLite3 (WAL Mode, Foreign Keys Enforced, Multi-Batch Relational Schema)" },
+        { layer: "Licensing & Storage", stack: "Node-Machine-ID + SHA-256 Activation Gate, Electron-Store" },
+      ],
+    },
+  },
+  {
     title: "Portfolio",
     category: "Personal · Web",
     year: "2026",
